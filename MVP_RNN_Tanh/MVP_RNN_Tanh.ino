@@ -140,7 +140,7 @@ void setupMVP_RNN() {
 
     W_aug_data[r * AUG_SIZE + N_NEURONS] = (float16_t)(grand() * 0.45f);
     W_aug_data[r * AUG_SIZE + N_NEURONS + 1] = (float16_t)(grand() * 0.012f);
-    h_aug_data[r] = (float16_t)(grand() * 0.1f);
+    h_aug_data[r] = (float16_t)(grand() * 0.0f);
   }
 
   scale_spectral_radius_aug((float16_t)1.05f);
@@ -162,7 +162,7 @@ static inline void activation_tanh5_mvp(void) {
   const float16_t c3 = (float16_t)0.333333f;
   const float16_t c5 = (float16_t)0.133333f;
 
-  sl_math_mvp_vector_clip_f16(z_data, act_x2, (float16_t)-1.2f, (float16_t)1.2f, N_NEURONS);
+  sl_math_mvp_vector_clip_f16(z_data, act_x2, (float16_t)-1.0f, (float16_t)1.0f, N_NEURONS);
   sl_math_mvp_vector_mult_f16(act_x2, act_x2, act_x3, N_NEURONS);
   sl_math_mvp_vector_mult_f16(act_x2, act_x3, z_data, N_NEURONS);
   sl_math_mvp_vector_mult_f16(z_data, act_x3, act_x3, N_NEURONS);
@@ -176,7 +176,6 @@ static inline void activation_tanh5_mvp(void) {
 
 static inline void rnn_step_mvp(void) {
 
-  h_aug_data[N_NEURONS] = h_aug_data[N_NEURONS-1] * (float16_t)-0.05f;
   sl_math_mvp_matrix_mult_f16(&matW_aug, &matH_aug, &matZ);
   activation_tanh5_mvp();
 
