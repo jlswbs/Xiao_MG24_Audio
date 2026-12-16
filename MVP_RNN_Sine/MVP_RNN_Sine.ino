@@ -140,7 +140,7 @@ void setupMVP_RNN() {
 
     W_aug_data[r * AUG_SIZE + N_NEURONS] = (float16_t)(grand() * 0.45f);
     W_aug_data[r * AUG_SIZE + N_NEURONS + 1] = (float16_t)(grand() * 0.01f);
-    h_aug_data[r] = (float16_t)(grand() * 0.1f);
+    h_aug_data[r] = (float16_t)(grand() * 0.0f);
   }
 
   scale_spectral_radius_aug((float16_t)1.13f);
@@ -171,7 +171,6 @@ static inline void activation_sine_softclip_mvp(void) {
 
 static inline void rnn_step_mvp(void) {
 
-  h_aug_data[N_NEURONS] = h_aug_data[0] * (float16_t)-0.1f;
   sl_math_mvp_matrix_mult_f16(&matW_aug, &matH_aug, &matZ);
   activation_sine_softclip_mvp();
 
