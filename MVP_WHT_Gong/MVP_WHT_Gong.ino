@@ -120,7 +120,7 @@ void renderBlockMVP(uint8_t bufIdx) {
   blockCounter++;
 
   if (blockCounter % 200 == 1) {
-    for (int k = 1; k < BLOCK_SIZE; k += 2) {
+    for (int k = 1; k < BLOCK_SIZE; k += 4) {
       if (fastRandom(0, 100) < 25) {
         spectrumData[k] = (float16_t)((float)fastRandom(-1000, 1000) / 1000.0f);
       }
@@ -129,7 +129,6 @@ void renderBlockMVP(uint8_t bufIdx) {
 
   sl_math_mvp_vector_mult_f16(spectrumData, decayVector, spectrumData, BLOCK_SIZE);
   sl_math_mvp_matrix_vector_mult_f16(&matWHT, spectrumData, audioOutData);
-
   sl_math_mvp_vector_clip_f16(audioOutData, audioOutData, (float16_t)-1.0f, (float16_t)1.0f, BLOCK_SIZE);
   sl_math_mvp_vector_scale_f16(audioOutData, (float16_t)2046.0f, audioOutData, BLOCK_SIZE);
   sl_math_mvp_vector_add_f16(audioOutData, dacOffsetVector, audioOutData, BLOCK_SIZE);
@@ -137,7 +136,7 @@ void renderBlockMVP(uint8_t bufIdx) {
   for (int i = 0; i < BLOCK_SIZE; i++) {
     uint16_t dacVal = (uint16_t)audioOutData[i];
     dacBufL[bufIdx][i] = dacVal;
-    dacBufR[bufIdx][i] = 4095 - dacVal; // Diferenciální / invertovaný pravý kanál
+    dacBufR[bufIdx][i] = 4095 - dacVal;
   }
 
 }
