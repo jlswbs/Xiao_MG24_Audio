@@ -145,10 +145,10 @@ void setupMVP_RNN() {
     }
     W_aug_data[r * AUG_SIZE + N_NEURONS] = (float16_t)(grand() * 0.45f);
     W_aug_data[r * AUG_SIZE + N_NEURONS + 1] = (float16_t)(grand() * 0.01f);
-    h_aug_data[r] = (float16_t)(grand() * 0.1f);
+    h_aug_data[r] = (float16_t)(grand() * 0.0f);
   }
 
-  const float min_alpha = 0.005f;
+  const float min_alpha = 0.05f;
   for (int i = 0; i < N_NEURONS; i++) {
     float rand_norm = (float)(xorshift32() & 0xFFFF) / 65536.0f;
     float a = powf(min_alpha, rand_norm);
@@ -185,8 +185,6 @@ static inline void activation_leaky_mvp(void) {
 }
 
 static inline void rnn_step_mvp(void) {
-
-  h_aug_data[N_NEURONS] = h_aug_data[N_NEURONS-1] * (float16_t)-0.05f;
   
   sl_math_mvp_matrix_mult_f16(&matW_aug, &matH_aug, &matZ);
   activation_leaky_mvp();
