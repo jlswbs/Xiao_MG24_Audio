@@ -1,4 +1,4 @@
-// MVP base invertors ring oscilator //
+// MVP base inverters ring oscillator //
 
 #include "em_cmu.h"
 #include "em_gpio.h"
