@@ -225,7 +225,7 @@ void renderBlockMVP(uint8_t bufIdx) {
 
   blockCounter++;
 
-  if ((blockCounter & 4) == 0) {
+  if ((blockCounter & 3) == 0) {
     lif_step();
     sl_math_mvp_vector_mult_f16(spike, eqCurveLIF, targetSpectrum, BLOCK_SIZE);
   }
